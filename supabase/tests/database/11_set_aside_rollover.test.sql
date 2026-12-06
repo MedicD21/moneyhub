@@ -24,9 +24,11 @@ insert into public.accounts (id, name, kind) values ('a0000000-0000-0000-0000-00
 insert into public.income_sources (name, frequency, anchor_date, expected_net, deposit_account_id) values
   ('Job', 'biweekly', '2026-03-06', 2000, 'a0000000-0000-0000-0000-000000000001');
 
-insert into public.set_asides (id, name, per_paycheck, cap, start_date, category_id) values
+-- kind 'saving': the forecast keeps the ledger's cap-and-stop for future periods (a 'spending' one assumes
+-- it is spent and takes the full 50; see 20_set_aside_forecast_spending).
+insert into public.set_asides (id, name, per_paycheck, cap, start_date, category_id, kind) values
   ('5a000000-0000-0000-0000-000000000001', 'Car', 50, 120, '2026-03-06',
-   (select id from public.categories where name = 'Gas'));
+   (select id from public.categories where name = 'Gas'), 'saving');
 
 insert into public.transactions (account_id, txn_date, description_raw, amount, category_id, set_aside_id) values
   ('a0000000-0000-0000-0000-000000000001', '2026-03-06', 'PAYROLL', 2000, (select id from public.categories where name = 'Income'), null),

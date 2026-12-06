@@ -292,7 +292,9 @@ function PeriodCard({ p, f }: { p: VPayPeriod; f: VPayPeriodForecast | null }) {
                         ? s.amount > 0
                           ? `Reduced from ${formatCurrency(s.per_paycheck)}: reaches the ${formatCurrency(s.cap ?? 0)} cap`
                           : `At the ${formatCurrency(s.cap ?? 0)} cap, nothing added`
-                        : `Balance after: ${formatCurrency(s.balance_after)}`
+                        : s.balance_after === null
+                          ? 'Assumed spent each period'
+                          : `Balance after: ${formatCurrency(s.balance_after)}`
                     }
                     amount={s.amount}
                   />

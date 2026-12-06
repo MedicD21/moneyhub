@@ -554,8 +554,8 @@ export type PaycheckSetAsideItem = {
   amount: number;
   per_paycheck: number;
   cap: number | null;
-  /** set-aside balance after this payday's contribution (assumes no further spending) */
-  balance_after: number;
+  /** set-aside balance after this payday's contribution; null for future periods of a spending set-aside (assumed spent) */
+  balance_after: number | null;
   /** contribution was reduced or stopped by the cap */
   capped: boolean;
 };
